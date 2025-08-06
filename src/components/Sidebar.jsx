@@ -1,7 +1,12 @@
 import React from 'react';
 
+/**
+ * @description Componente de la barra lateral con la navegación.
+ * Controla la vista actual y los enlaces para cambiarla.
+ */
 const Sidebar = ({ activeView, onSelectView }) => {
   const getNavLinkClass = (view) => {
+    // Clases originales de Bootstrap
     return `nav-link text-white ${activeView === view ? 'active' : ''}`;
   };
 
@@ -20,6 +25,16 @@ const Sidebar = ({ activeView, onSelectView }) => {
           >
             <svg className="bi me-2" width="16" height="16"><use href="#home"></use></svg>
             Resumen
+          </a>
+        </li>
+        <li>
+          <a
+            href="#"
+            className={getNavLinkClass('crear_restaurante')}
+            onClick={() => onSelectView('crear_restaurante')}
+          >
+            <svg className="bi me-2" width="16" height="16"><use href="#plus-circle"></use></svg>
+            Crear Restaurante
           </a>
         </li>
         <li>

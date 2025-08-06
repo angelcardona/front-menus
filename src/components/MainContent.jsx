@@ -2,7 +2,14 @@ import React from 'react';
 // Usa el alias '@' para importar directamente desde 'src'
 import MenuForm from '@/MenuForm.jsx';
 import DishForm from '@/DishForm.jsx';
+// Importamos el componente del formulario con la ruta correcta
+import CreateRestaurantForm from '@/CreateRestaurantForm.jsx';
 
+/**
+ * @description Componente principal que renderiza el contenido según la vista activa.
+ * @param {object} props - Propiedades del componente.
+ * @param {string} props.activeView - La vista actual seleccionada desde la barra lateral.
+ */
 const MainContent = ({ activeView }) => {
   const renderContent = () => {
     switch (activeView) {
@@ -27,6 +34,9 @@ const MainContent = ({ activeView }) => {
             </div>
           </div>
         );
+      // Nuevo caso para renderizar el formulario de creación de restaurante
+      case 'crear_restaurante':
+        return <CreateRestaurantForm />;
       case 'gestor_menus':
         const handleSaveMenu = (menuData) => {
           console.log('Menú guardado:', menuData);
