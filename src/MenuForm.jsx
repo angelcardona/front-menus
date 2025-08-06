@@ -1,85 +1,148 @@
-import React, { useState } from 'react';
-import DishForm from './DishForm'; // Importa el nuevo componente DishForm
+import React, { useState, useEffect } from 'react';
 import './MenuForm.css';
 
-const MenuForm = ({ onSaveMenu }) => {
-  const [menuData, setMenuData] = useState({
-    name: '',
-    description: '',
-    dishes: [], // Agregamos un array para los platos
-  });
+const MenuForm = () => {
+    const [menus, setMenus] = useState([]);
+    const [newMenuData, setNewMenuData] = useState({
+        name: '',
+        description: '',
+    });
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState('');
+    const [isError, setIsError] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setMenuData(prevData => ({
-      ...prevData,
-      [name]: value,
-    }));
-  };
+    useEffect(() => {
+        fetchMenus();
+    }, []);
 
-  const handleAddDish = (newDish) => {
-    setMenuData(prevData => ({
-      ...prevData,
-      dishes: [...prevData.dishes, { ...newDish, id: prevData.dishes.length + 1 }]
-    }));
-  };
+    const fetchMenus = async () => {
+        setLoading(true);
+        setMessage('');
+        try {
+            // Este endpoint es solo un placeholder
+            const response = await fetch(`http://localhost:8081/menu`);
+            if (!response.ok) {
+                throw new Error('Error al obtener los menús.');
+            }
+            const data = await response.json();
+            setMenus(data);
+        } catch (err) {
+            setMessage('Error: ' + err.message);
+            setIsError(true);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (menuData.name && menuData.dishes.length > 0) {
-      onSaveMenu(menuData);
-      setMenuData({ name: '', description: '', dishes: [] }); // Limpiar el formulario
-    } else {
-      alert('El menú debe tener un nombre y al menos un plato.');
-    }
-  };
+    const handleInputChange = (e) => {
+        const { name, value } = e.target;
+        setNewMenuData(prevData => ({
+            ...prevData,
+            [name]: value
+        }));
+    };
 
-  return (
-    <div className="menu-form-container">
-      <h3 className="menu-form-title">Crear Nuevo Menú</h3>
-      <form onSubmit={handleSubmit}>
-        <div className="input-group">
-          <label htmlFor="menuName">Nombre del Menú</label>
-          <input
-            type="text"
-            id="menuName"
-            name="name"
-            value={menuData.name}
-            onChange={handleChange}
-            placeholder="Ej: Menú del Día"
-          />
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setMessage('');
+        setIsError(false);
+
+        if (!newMenuData.name) {
+            setMessage('Por favor, ingresa el nombre del menú.');
+            setIsError(true);
+            setLoading(false);
+            return;
+        }
+
+        try {
+            // Este endpoint es solo un placeholder
+            const response = await fetch('http://localhost:8081/menu', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(newMenuData),
+            });
+
+            if (!response.ok) {
+                throw new Error('Error al crear el menú. Verifica los datos.');
+            }
+            
+            setNewMenuData({ name: '', description: '' });
+            await fetchMenus();
+            setMessage('Menú agregado exitosamente!');
+        } catch (err) {
+            setMessage('Error: ' + err.message);
+            setIsError(true);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="menu-form-wrapper">
+            <div className="menu-form-container">
+                <h2 className="menu-form-title">Gestor de Menús</h2>
+                <p className="menu-form-description">
+                    Crea y administra los diferentes menús de tu restaurante.
+                </p>
+                <form onSubmit={handleSubmit}>
+                    <div className="input-group">
+                        <label htmlFor="menuName">Nombre del Menú</label>
+                        <input
+                            type="text"
+                            id="menuName"
+                            name="name"
+                            value={newMenuData.name}
+                            onChange={handleInputChange}
+                            placeholder="Ej: Menú de Desayuno"
+                        />
+                    </div>
+                    <div className="input-group">
+                        <label htmlFor="menuDescription">Descripción</label>
+                        <textarea
+                            id="menuDescription"
+                            name="description"
+                            value={newMenuData.description}
+                            onChange={handleInputChange}
+                            placeholder="Ej: Menú especial con opciones para la mañana."
+                            rows="3"
+                        />
+                    </div>
+                    <button
+                        type="submit"
+                        className="menu-form-button"
+                        disabled={loading}
+                    >
+                        {loading ? 'Creando...' : 'Crear Menú'}
+                    </button>
+                </form>
+                {message && (
+                    <div className={`alert-message ${isError ? 'alert-error' : 'alert-success'}`}>
+                        {message}
+                    </div>
+                )}
+            </div>
+
+            <div className="list-container">
+                <h2 className="list-title">Menús Existentes ({menus.length})</h2>
+                {loading && menus.length === 0 && <p className="text-center">Cargando menús...</p>}
+                <div className="menu-grid">
+                    {menus.map(menu => (
+                        <div key={menu.id} className="item-card">
+                            <div>
+                                <h3>{menu.name}</h3>
+                                <p>{menu.description}</p>
+                            </div>
+                            <span className="menu-id">ID del Menú: {menu.id}</span>
+                        </div>
+                    ))}
+                </div>
+                {menus.length === 0 && !loading && <p className="text-center">No hay menús. ¡Crea uno!</p>}
+            </div>
         </div>
-        <div className="input-group">
-          <label htmlFor="menuDescription">Descripción</label>
-          <textarea
-            id="menuDescription"
-            name="description"
-            value={menuData.description}
-            onChange={handleChange}
-            placeholder="Ej: Plato principal, bebida y postre."
-          />
-        </div>
-
-        {/* Mostramos la lista de platos añadidos */}
-        {menuData.dishes.length > 0 && (
-          <div className="dish-list-preview">
-            <h4>Platos Añadidos ({menuData.dishes.length})</h4>
-            <ul>
-              {menuData.dishes.map(dish => (
-                <li key={dish.id}>
-                  {dish.name} - ${dish.price}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        
-        <DishForm onAddDish={handleAddDish} />
-
-        <button className="menu-form-button" type="submit">Guardar Menú con Platos</button>
-      </form>
-    </div>
-  );
+    );
 };
 
 export default MenuForm;
