@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Utensils } from 'lucide-react';
-import './CreateRestaurantForm.css'; // Asegúrate de que este archivo CSS existe
+import './CreateRestaurantForm.css'; 
 
 /**
  * @description A form for the restaurant owner to register and set up their initial profile.

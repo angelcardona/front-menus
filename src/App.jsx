@@ -4,7 +4,8 @@ import MainContent from './components/MainContent.jsx';
 import './App.css';
 
 function App() {
-  const [activeView, setActiveView] = useState('resumen');
+  // Inicializa la vista activa con 'phone_preview' para que se muestre por defecto.
+  const [activeView, setActiveView] = useState('phone_preview');
 
   const handleViewChange = (view) => {
     setActiveView(view);

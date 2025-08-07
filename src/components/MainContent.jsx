@@ -4,6 +4,7 @@ import MenuForm from '@/MenuForm.jsx';
 import DishForm from '@/DishForm.jsx';
 // Importamos el componente del formulario con la ruta correcta
 import CreateRestaurantForm from '@/CreateRestaurantForm.jsx';
+import PhoneContainer from '../PhoneContainer.jsx'; // Ruta corregida
 
 /**
  * @description Componente principal que renderiza el contenido según la vista activa.
@@ -34,14 +35,11 @@ const MainContent = ({ activeView }) => {
             </div>
           </div>
         );
-      // Nuevo caso para renderizar el formulario de creación de restaurante
       case 'crear_restaurante':
         return <CreateRestaurantForm />;
       case 'gestor_menus':
-        const handleSaveMenu = (menuData) => {
-          console.log('Menú guardado:', menuData);
-        };
-        return <MenuForm onSaveMenu={handleSaveMenu} />;
+        // Por ahora no se renderiza nada aquí
+        return <div>Contenido de Gestor de Menús</div>;
       case 'platos':
         const handleSaveDish = (dishData) => {
           console.log('Plato guardado:', dishData);
@@ -53,7 +51,11 @@ const MainContent = ({ activeView }) => {
         return <div>Contenido de Clientes</div>;
       case 'configuracion':
         return <div>Contenido de Configuración</div>;
+      // Este es el caso que se renderizará por defecto si el estado es 'phone_preview'
+      case 'phone_preview':
+        return <PhoneContainer />;
       default:
+        // Mensaje por defecto si no hay ninguna vista activa
         return <div>Selecciona una opción del menú lateral.</div>;
     }
   };
