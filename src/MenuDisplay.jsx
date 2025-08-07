@@ -1,79 +1,59 @@
-import React, { useState } from 'react';
-import { Container, Row, Col, Card, Form, Button, Spinner, Alert, ListGroup, Badge } from 'react-bootstrap';
+import React from 'react';
+import { Card, Row, Col } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
-// Componente para la visualización del menú en el teléfono (vista del cliente)
+/**
+ * @description Componente para mostrar los elementos del menú dentro del esqueleto del teléfono.
+ * Esta versión tiene un estilo más elegante y moderno.
+ * @param {object} props - Propiedades del componente.
+ * @param {object} props.menu - Objeto del menú con una lista de platos.
+ */
 const MenuDisplay = ({ menu }) => {
-    // Si no hay datos, muestra un mensaje
+    // Si no hay datos de menú, muestra un mensaje de carga o de placeholder
     if (!menu || !menu.plates || menu.plates.length === 0) {
         return (
-            <div className="bg-dark text-light h-100 p-3 d-flex justify-content-center align-items-center text-center">
-                <p>El menú está vacío.</p>
+            <div className="p-3 text-center text-white-50">
+                <p>El menú está vacío. Agrega platos para verlos aquí.</p>
             </div>
         );
     }
 
     return (
-        <div className="bg-dark text-light h-100 p-3 overflow-auto">
-            <h1 className="h3 text-center my-4">{menu.name}</h1>
-            <p className="text-center text-secondary mb-4">{menu.description}</p>
-            
-            {menu.plates.map(plate => (
-                // Renderizado simple: nombre y descripción en texto plano
-                <div key={plate.id} className="text-light mb-3">
-                    <h5 className="fw-bold">{plate.name}</h5>
-                    <p className="text-muted small mb-1">{plate.description}</p>
-                    <hr className="bg-secondary" />
-                </div>
-            ))}
+        <div className="p-3">
+            <h3 className="text-white text-center mb-4">{menu.name}</h3>
+            <Row xs={1} md={2} className="g-3">
+                {menu.plates.map((plate) => (
+                    <Col key={plate.id}>
+                        <Card className="h-100 bg-light shadow-sm rounded-lg border-0">
+                            <Card.Img
+                                variant="top"
+                                src={plate.imageUrl || "https://placehold.co/400x300/343a40/ffffff?text=Plato"}
+                                alt={plate.name}
+                                style={{
+                                    height: '100px',
+                                    objectFit: 'cover',
+                                    borderTopLeftRadius: '0.5rem',
+                                    borderTopRightRadius: '0.5rem',
+                                }}
+                            />
+                            <Card.Body className="d-flex flex-column">
+                                <Card.Title className="h6 fw-bold mb-1">{plate.name}</Card.Title>
+                                <Card.Text className="small text-muted flex-grow-1">
+                                    {plate.description}
+                                </Card.Text>
+                                <div className="d-flex justify-content-between align-items-center mt-2">
+                                    <span className="fw-bold text-primary">${plate.price.toFixed(2)}</span>
+                                    {plate.special && (
+                                        <span className="badge bg-warning text-dark">Especial</span>
+                                    )}
+                                </div>
+                            </Card.Body>
+                        </Card>
+                    </Col>
+                ))}
+            </Row>
         </div>
     );
 };
 
-// Componente esqueleto para el marco de un teléfono móvil.
-const PhonePreview = ({ children }) => {
-    const phoneFrameStyle = {
-        width: '375px',
-        height: '812px',
-        border: '10px solid #343a40',
-        borderRadius: '40px',
-        boxShadow: '0 0 20px rgba(0, 0, 0, 0.5)',
-        position: 'relative',
-        overflow: 'hidden',
-        backgroundColor: '#000000',
-        display: 'flex',
-        flexDirection: 'column'
-    };
-
-    return (
-        <div style={phoneFrameStyle}>
-            {children}
-        </div>
-    );
-};
-
-// Mock data para simular la respuesta de la API
-const mockMenuData = {
-    id: 1,
-    name: "Menú Simple",
-    description: "Una breve lista de platos",
-    plates: [
-        {
-            id: 1,
-            name: "Plato de Prueba 1",
-            description: "Descripción simple del primer plato.",
-            price: 10.00,
-            imageUrl: "",
-            special: false
-        },
-        {
-            id: 2,
-            name: "Plato de Prueba 2",
-            description: "Descripción simple del segundo plato.",
-            price: 15.00,
-            imageUrl: "",
-            special: false
-        },
-    ]
-};
 export default MenuDisplay;

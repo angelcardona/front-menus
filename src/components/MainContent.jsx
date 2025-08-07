@@ -1,68 +1,66 @@
 import React from 'react';
-// Usa el alias '@' para importar directamente desde 'src'
-import MenuForm from '@/MenuForm.jsx';
-import DishForm from '@/DishForm.jsx';
-// Importamos el componente del formulario con la ruta correcta
-import CreateRestaurantForm from '@/CreateRestaurantForm.jsx';
-import PhoneContainer from '../PhoneContainer.jsx'; // Ruta corregida
+import AdminMenuEditor from '../AdminMenuEditor.jsx'; // Importa el componente
+import 'bootstrap/dist/css/bootstrap.min.css';
 
-/**
- * @description Componente principal que renderiza el contenido según la vista activa.
- * @param {object} props - Propiedades del componente.
- * @param {string} props.activeView - La vista actual seleccionada desde la barra lateral.
- */
-const MainContent = ({ activeView }) => {
-  const renderContent = () => {
-    switch (activeView) {
-      case 'resumen':
-        return (
-          <div className="row">
-            <div className="col-md-6 mb-4">
-              <div className="card text-center bg-dark text-white">
-                <div className="card-body">
-                  <h5 className="card-title">Platos Totales</h5>
-                  <p className="card-text fs-1">0</p>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6 mb-4">
-              <div className="card text-center bg-dark text-white">
-                <div className="card-body">
-                  <h5 className="card-title">Menús Creados</h5>
-                  <p className="card-text fs-1">0</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      case 'crear_restaurante':
-        return <CreateRestaurantForm />;
-      case 'gestor_menus':
-        // Por ahora no se renderiza nada aquí
-        return <div>Contenido de Gestor de Menús</div>;
-      case 'platos':
-        const handleSaveDish = (dishData) => {
-          console.log('Plato guardado:', dishData);
-        };
-        return <DishForm onAddDish={handleSaveDish} />;
-      case 'pedidos':
-        return <div>Contenido de Pedidos</div>;
-      case 'clientes':
-        return <div>Contenido de Clientes</div>;
-      case 'configuracion':
-        return <div>Contenido de Configuración</div>;
-      // Este es el caso que se renderizará por defecto si el estado es 'phone_preview'
-      case 'phone_preview':
-        return <PhoneContainer />;
-      default:
-        // Mensaje por defecto si no hay ninguna vista activa
-        return <div>Selecciona una opción del menú lateral.</div>;
-    }
-  };
+// Otros componentes que ya tienes
+const Resumen = () => <div className="p-4"><h2>Resumen</h2><p>Contenido del resumen.</p></div>;
+const CrearRestaurante = () => <div className="p-4"><h2>Crear Restaurante</h2><p>Formulario para crear restaurantes.</p></div>;
+const Platos = () => <div className="p-4"><h2>Platos</h2><p>Gestión de platos.</p></div>;
+const Pedidos = () => <div className="p-4"><h2>Pedidos</h2><p>Lista de pedidos.</p></div>;
+const Clientes = () => <div className="p-4"><h2>Clientes</h2><p>Gestión de clientes.</p></div>;
+const Configuracion = () => <div className="p-4"><h2>Configuración</h2><p>Configuración general.</p></div>;
+const PhoneContainer = ({ menuData }) => {
+    // Este componente usa MenuDisplay para renderizar el menú
+    // Pasamos el menuData al MenuDisplay dentro del PhonePreview
+    return (
+        <div className="d-flex justify-content-center align-items-center flex-grow-1">
+            <PhonePreview>
+                <MenuDisplay menu={menuData} />
+            </PhonePreview>
+        </div>
+    );
+};
+import PhonePreview from '../PhonePreview.jsx';
+import MenuDisplay from '../MenuDisplay.jsx';
+
+const MainContent = ({ activeView, menuData, setMenuData }) => {
+  let content;
+
+  switch (activeView) {
+    case 'resumen':
+      content = <Resumen />;
+      break;
+    case 'crear_restaurante':
+        content = <CrearRestaurante />;
+        break;
+    case 'gestor_menus':
+      // Se pasan menuData y setMenuData al AdminMenuEditor
+      content = <AdminMenuEditor menuData={menuData} setMenuData={setMenuData} />;
+      break;
+    case 'platos':
+        content = <Platos />;
+        break;
+    case 'pedidos':
+      content = <Pedidos />;
+      break;
+    case 'clientes':
+        content = <Clientes />;
+        break;
+    case 'configuracion':
+      content = <Configuracion />;
+      break;
+    case 'phone_preview':
+        // Aquí pasamos los datos del menú al PhoneContainer para que se visualice el menú
+        content = <PhoneContainer menuData={menuData} />;
+        break;
+    default:
+      content = <Resumen />;
+      break;
+  }
 
   return (
-    <div className="flex-grow-1 p-4">
-      {renderContent()}
+    <div className="flex-grow-1 overflow-auto bg-light">
+      {content}
     </div>
   );
 };
