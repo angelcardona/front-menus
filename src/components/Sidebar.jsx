@@ -1,12 +1,9 @@
 import React from 'react';
 
-/**
- * @description Componente de la barra lateral con la navegación.
- * Controla la vista actual y los enlaces para cambiarla.
- */
+
 const Sidebar = ({ activeView, onSelectView }) => {
   const getNavLinkClass = (view) => {
-    // Clases originales de Bootstrap
+    
     return `nav-link text-white ${activeView === view ? 'active' : ''}`;
   };
 

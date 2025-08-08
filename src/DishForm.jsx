@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './DishForm.css';
 
 const DishForm = () => {
-    const menuId = 1; // Asumimos un ID de menú por defecto para el ejemplo
+    const menuId = 1; 
     const [dishes, setDishes] = useState([]);
     const [newDishData, setNewDishData] = useState({
         name: '',
@@ -60,7 +60,7 @@ const DishForm = () => {
         }
 
         try {
-            // Este endpoint es solo un placeholder
+            
             const response = await fetch('http://localhost:8081/dish', {
                 method: 'POST',
                 headers: {

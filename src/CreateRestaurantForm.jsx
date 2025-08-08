@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import { Utensils } from 'lucide-react';
 import './CreateRestaurantForm.css'; 
 
-/**
- * @description A form for the restaurant owner to register and set up their initial profile.
- */
+
 const CreateRestaurantForm = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -32,7 +30,7 @@ const CreateRestaurantForm = () => {
     setIsSuccess(false);
 
     try {
-      // La URL se ajusta al @RequestMapping("restaurant") de tu controlador.
+     
       const response = await fetch('http://localhost:8080/restaurant', {
         method: 'POST',
         headers: {
@@ -44,7 +42,7 @@ const CreateRestaurantForm = () => {
       if (response.ok) {
         setMessage('¡Restaurante registrado con éxito!');
         setIsSuccess(true);
-        // Reiniciar el formulario
+        
         setFormData({
           name: '',
           address: '',
@@ -148,7 +146,7 @@ const CreateRestaurantForm = () => {
         >
           {isLoading ? 'Registrando...' : 'Registrar Restaurante'}
         </button>
-        {/* Renderiza el mensaje de estado */}
+        
         {message && (
           <div className={`status-message ${isSuccess ? 'success' : 'error'}`}>
             {message}

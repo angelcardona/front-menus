@@ -1,16 +1,11 @@
 import React from 'react';
 import { Card, Row, Col, Button } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import burgerImage from './assets/hamburguesa.jpeg'; // Importación de la imagen local
+import burgerImage from './assets/hamburguesa.jpeg';
 
-/**
- * @description Componente para mostrar los elementos del menú dentro del esqueleto del teléfono.
- * Esta versión tiene un estilo más elegante y moderno con los nuevos requisitos.
- * @param {object} props - Propiedades del componente.
- * @param {object} props.menu - Objeto del menú con una lista de platos.
- */
+
 const MenuDisplay = ({ menu }) => {
-    // Si no hay datos de menú, muestra un mensaje de carga o de placeholder
+    
     if (!menu || !menu.plates || menu.plates.length === 0) {
         return (
             <div className="p-3 text-center text-white-50">
@@ -31,11 +26,11 @@ const MenuDisplay = ({ menu }) => {
                         <Card className="h-100 shadow-sm rounded-lg border-0" style={{ backgroundColor: '#2D2D2D', color: '#E0E0E0' }}>
                             <Card.Img
                                 variant="top"
-                                // Usamos la imagen importada para el primer plato, y un placeholder para los demás
+                                
                                 src={index === 0 ? burgerImage : plate.imageUrl || "https://placehold.co/400x300/343a40/ffffff?text=Imagen"}
                                 alt={plate.name}
                                 style={{
-                                    height: '200px', // Aumento de altura de la imagen para que sea más prominente
+                                    height: '200px', 
                                     objectFit: 'cover',
                                     borderTopLeftRadius: '0.5rem',
                                     borderTopRightRadius: '0.5rem',
