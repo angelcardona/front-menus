@@ -1,8 +1,6 @@
 import React from 'react';
 import { Card, Row, Col, Button } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import burgerImage from './assets/hamburguesa.jpeg';
-
 
 const MenuDisplay = ({ menu }) => {
     
@@ -17,17 +15,14 @@ const MenuDisplay = ({ menu }) => {
     return (
         <div className="p-3">
             <h3 className="text-white text-center mb-4">{menu.name}</h3>
-            {/* Usamos Row y Col de Bootstrap para crear una cuadrícula de una columna */}
             <Row xs={1} className="g-3">
                 {menu.plates.map((plate, index) => (
                     <Col key={plate.id}>
-                        {/* Tarjeta con un diseño elegante para cada plato */}
-                        {/* Se ajusta el fondo para mejor contraste y se añaden esquinas redondeadas */}
                         <Card className="h-100 shadow-sm rounded-lg border-0" style={{ backgroundColor: '#2D2D2D', color: '#E0E0E0' }}>
                             <Card.Img
                                 variant="top"
-                                
-                                src={index === 0 ? burgerImage : plate.imageUrl || "https://placehold.co/400x300/343a40/ffffff?text=Imagen"}
+                                // Ahora siempre usamos la URL de la imagen del plato.
+                                src={plate.imageUrl || "https://placehold.co/400x300/343a40/ffffff?text=Imagen"}
                                 alt={plate.name}
                                 style={{
                                     height: '200px', 
@@ -38,16 +33,14 @@ const MenuDisplay = ({ menu }) => {
                             />
                             <Card.Body className="d-flex flex-column">
                                 <Card.Title className="h6 fw-bold mb-1">{plate.name}</Card.Title>
-                                {/* Se cambia el color del texto de la descripción a blanco para mejor contraste */}
                                 <Card.Text className="small flex-grow-1" style={{ color: '#FFFFFF' }}>
                                     {plate.description}
                                 </Card.Text>
                                 <div className="d-flex justify-content-between align-items-center mt-2">
                                     <span className="fw-bold text-warning">${plate.price.toFixed(2)}</span>
                                     {plate.special && (
-                                        <span className="badge bg-warning text-dark"></span>
+                                        <span className="badge bg-warning text-dark">Especial</span>
                                     )}
-                                    {/* Botón para añadir orden, con un estilo pequeño y un color rojo que resalta */}
                                     <Button variant="danger" size="sm" className="ms-auto" style={{ backgroundColor: '#dc3545', borderColor: '#dc3545' }}>
                                         Add
                                     </Button>
