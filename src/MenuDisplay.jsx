@@ -1,6 +1,11 @@
+// Archivo: src/components/MenuDisplay.jsx
 import React from 'react';
 import { Card, Row, Col, Button } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
+
+// ⭐ IMPORTANTE: Define la URL base de tu API aquí.
+// Esta es la dirección donde el back-end sirve las imágenes.
+const API_BASE_URL = 'http://localhost:8081';
 
 const MenuDisplay = ({ menu }) => {
     
@@ -21,8 +26,9 @@ const MenuDisplay = ({ menu }) => {
                         <Card className="h-100 shadow-sm rounded-lg border-0" style={{ backgroundColor: '#2D2D2D', color: '#E0E0E0' }}>
                             <Card.Img
                                 variant="top"
-                                // Ahora siempre usamos la URL de la imagen del plato.
-                                src={plate.imageUrl || "https://placehold.co/400x300/343a40/ffffff?text=Imagen"}
+                                // ⭐ CORRECCIÓN CLAVE: Concatena la URL base con la URL relativa.
+                                // Esto le dice al navegador la ruta completa de la imagen.
+                                src={plate.imageUrl ? `${API_BASE_URL}${plate.imageUrl}` : "https://placehold.co/400x300/343a40/ffffff?text=Imagen"}
                                 alt={plate.name}
                                 style={{
                                     height: '200px', 

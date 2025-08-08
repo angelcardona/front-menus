@@ -117,8 +117,7 @@ const AdminMenuEditor = ({ menuData, setMenuData }) => {
             </div>
             <div className="d-flex justify-content-center align-items-center w-100 w-md-50">
                 <PhonePreview>
-                    {/* ⭐ Pasa la API_BASE_URL como prop al componente hijo. */}
-                    <MenuDisplay menu={menuData} API_BASE_URL={API_BASE_URL} />
+                    <MenuDisplay menu={menuData} />
                 </PhonePreview>
             </div>
         </div>
