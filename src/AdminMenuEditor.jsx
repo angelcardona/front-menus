@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Container, Row, Col, Alert, Form, Button } from 'react-bootstrap';
+import { Alert, Form, Button } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import MenuDisplay from './MenuDisplay.jsx';
 import PhonePreview from './PhonePreview.jsx';

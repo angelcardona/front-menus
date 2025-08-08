@@ -14,7 +14,7 @@ const mockMenuData = {
             name: "Hamburguesa Clásica",
             description: "Carne de res de 200g, lechuga, tomate, cebolla caramelizada y queso cheddar en pan brioche.",
             price: 15.50,
-            imageUrl: "https://placehold.co/400x300/343a40/ffffff?text=Hamburguesa",
+            // Eliminamos solo la URL del placeholder de la hamburguesa para que use la imagen local
             special: false
         },
         {

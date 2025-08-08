@@ -2,19 +2,20 @@ import React from 'react';
 
 /**
  * @description Componente esqueleto para el marco de un teléfono móvil.
- * Ahora incluye un área de contenido con desplazamiento.
+ * Sirve como contenedor para la vista previa del menú.
  */
 const PhonePreview = ({ children }) => {
     // Estilo del marco del teléfono para dar la sensación de dispositivo.
     const phoneFrameStyle = {
-        width: '375px',
-        height: '812px',
-        border: '10px solid #343a40',
+        // Aumentado el ancho y la altura para hacer el teléfono un poco más grande
+        width: '400px',
+        height: '860px',
+        border: '10px solid #555',
         borderRadius: '40px',
         boxShadow: '0 0 20px rgba(0, 0, 0, 0.5)',
         position: 'relative',
-        overflow: 'hidden', // Oculta el scrollbar del marco
-        backgroundColor: '#000000',
+        overflow: 'hidden',
+        backgroundColor: '#333333',
         display: 'flex',
         flexDirection: 'column'
     };
@@ -23,7 +24,7 @@ const PhonePreview = ({ children }) => {
     const contentAreaStyle = {
         flexGrow: '1',
         overflowY: 'auto', // Habilita el desplazamiento vertical
-        backgroundColor: '#343a40',
+        backgroundColor: '#1E1E1E', // Color de fondo oscuro para el menú
         padding: '0'
     };
 
