@@ -1,4 +1,11 @@
+import React from 'react';
+
+/**
+ * @description Componente esqueleto para el marco de un teléfono móvil.
+ * Ahora incluye un área de contenido con desplazamiento.
+ */
 const PhonePreview = ({ children }) => {
+    // Estilo del marco del teléfono para dar la sensación de dispositivo.
     const phoneFrameStyle = {
         width: '375px',
         height: '812px',
@@ -6,41 +13,28 @@ const PhonePreview = ({ children }) => {
         borderRadius: '40px',
         boxShadow: '0 0 20px rgba(0, 0, 0, 0.5)',
         position: 'relative',
-        overflow: 'hidden',
+        overflow: 'hidden', // Oculta el scrollbar del marco
         backgroundColor: '#000000',
         display: 'flex',
         flexDirection: 'column'
     };
 
+    // Estilo para el área de contenido, que ahora puede desplazarse verticalmente.
+    const contentAreaStyle = {
+        flexGrow: '1',
+        overflowY: 'auto', // Habilita el desplazamiento vertical
+        backgroundColor: '#343a40',
+        padding: '0'
+    };
+
     return (
         <div style={phoneFrameStyle}>
-            {children}
+            {/* El contenido se envuelve en un div con overflow-y: auto */}
+            <div style={contentAreaStyle}>
+                {children}
+            </div>
         </div>
     );
 };
 
-// Mock data para simular la respuesta de la API
-const mockMenuData = {
-    id: 1,
-    name: "Menú Simple",
-    description: "Una breve lista de platos",
-    plates: [
-        {
-            id: 1,
-            name: "Plato de Prueba 1",
-            description: "Descripción simple del primer plato.",
-            price: 10.00,
-            imageUrl: "",
-            special: false
-        },
-        {
-            id: 2,
-            name: "Plato de Prueba 2",
-            description: "Descripción simple del segundo plato.",
-            price: 15.00,
-            imageUrl: "",
-            special: false
-        },
-    ]
-};
 export default PhonePreview;

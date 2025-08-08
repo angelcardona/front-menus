@@ -4,7 +4,13 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import MenuDisplay from './MenuDisplay.jsx';
 import PhonePreview from './PhonePreview.jsx';
 
-// Componente principal para el dashboard del administrador
+/**
+ * @description Componente principal para el dashboard del administrador.
+ * Maneja la lógica de añadir platos y muestra la vista previa en el teléfono.
+ * @param {object} props - Propiedades del componente.
+ * @param {object} props.menuData - El objeto del menú actual.
+ * @param {function} props.setMenuData - Función para actualizar el estado del menú.
+ */
 const AdminMenuEditor = ({ menuData, setMenuData }) => {
     // Estado para manejar los datos del nuevo plato
     const [newPlate, setNewPlate] = useState({
@@ -22,7 +28,12 @@ const AdminMenuEditor = ({ menuData, setMenuData }) => {
         }));
     };
 
+    /**
+     * @description Maneja la adición de un nuevo plato al menú.
+     * Genera un ID único y actualiza el estado del menú.
+     */
     const handleAddPlate = () => {
+        // Validación básica para evitar platos vacíos
         if (newPlate.name.trim() === '' || newPlate.description.trim() === '') {
             alert('Por favor, completa todos los campos.');
             return;
@@ -35,11 +46,13 @@ const AdminMenuEditor = ({ menuData, setMenuData }) => {
             special: false
         };
 
+        // Actualiza el estado del menú con el nuevo plato
         setMenuData(prevMenuData => ({
             ...prevMenuData,
             plates: [...prevMenuData.plates, plateToAdd]
         }));
 
+        // Limpia el formulario después de agregar el plato
         setNewPlate({
             name: '',
             description: '',
