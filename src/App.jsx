@@ -8,7 +8,7 @@ import './App.css';
 const API_BASE_URL = 'http://localhost:8081';
 
 const App = () => {
-    // 1. El estado del menú se define aquí, en el componente padre.
+    
     const [menuData, setMenuData] = useState({ plates: [] });
     const [activeView, setActiveView] = useState('gestor_menus');
     const [loading, setLoading] = useState(true);
@@ -49,7 +49,7 @@ const App = () => {
                 menuData={menuData} 
                 loading={loading}
                 error={error}
-                // 2. La función setMenuData se pasa al componente hijo MainContent.
+                
                 setMenuData={setMenuData}
             />
         </div>

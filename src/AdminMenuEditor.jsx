@@ -1,10 +1,9 @@
+// Archivo: src/components/AdminMenuEditor.jsx
 import React, { useState } from 'react';
 import { Card, Button, Form, Alert, Spinner, FloatingLabel } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import MenuDisplay from './MenuDisplay.jsx';
-// ⭐ Corrección: Se ha añadido la importación de PhonePreview
-import PhonePreview from './PhonePreview.jsx'; 
-
+import PhonePreview from './PhonePreview.jsx';
 
 const AdminMenuEditor = ({ menuData, setMenuData }) => {
     const [newPlate, setNewPlate] = useState({ name: '', description: '', price: '' });
@@ -41,38 +40,31 @@ const AdminMenuEditor = ({ menuData, setMenuData }) => {
 
         try {
             const formData = new FormData();
+            
+            const dishDto = {
+                ...newPlate,
+                price: parseFloat(newPlate.price),
+                menuId: 1
+            };
+            
+            formData.append('dishdtorequest', new Blob([JSON.stringify(dishDto)], {
+                type: 'application/json'
+            }));
             formData.append('file', imageFile);
 
-            const imageUploadResponse = await fetch(`${API_BASE_URL}/images/upload`, {
+            const response = await fetch(`${API_BASE_URL}/dish`, {
                 method: 'POST',
                 body: formData,
             });
 
-            if (!imageUploadResponse.ok) {
-                const errorText = await imageUploadResponse.text();
-                throw new Error(`Error al subir la imagen: ${errorText}`);
-            }
-            const imageUrl = await imageUploadResponse.text();
-
-            const plateData = {
-                ...newPlate,
-                price: parseFloat(newPlate.price),
-                imageUrl: imageUrl,
-                menuId: 1
-            };
-
-            const dishCreationResponse = await fetch(`${API_BASE_URL}/dish`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(plateData),
-            });
-
-            if (!dishCreationResponse.ok) {
-                const errorData = await dishCreationResponse.json();
-                throw new Error(`Error al crear el plato: ${errorData.message || 'Error desconocido'}`);
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(`Error del servidor: ${errorData.message || 'Error desconocido'}`);
             }
 
-            const createdDish = await dishCreationResponse.json();
+            const createdDish = await response.json();
+            
+            console.log('Plato creado con éxito:', createdDish);
             
             setMessage({ type: 'success', text: `Plato '${createdDish.name}' agregado con éxito!` });
             
@@ -125,7 +117,8 @@ const AdminMenuEditor = ({ menuData, setMenuData }) => {
             </div>
             <div className="d-flex justify-content-center align-items-center w-100 w-md-50">
                 <PhonePreview>
-                    <MenuDisplay menu={menuData} />
+                    {/* ⭐ Pasa la API_BASE_URL como prop al componente hijo. */}
+                    <MenuDisplay menu={menuData} API_BASE_URL={API_BASE_URL} />
                 </PhonePreview>
             </div>
         </div>
