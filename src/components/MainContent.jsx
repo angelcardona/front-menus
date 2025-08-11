@@ -3,6 +3,7 @@ import AdminMenuEditor from '../AdminMenuEditor.jsx';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import PhonePreview from '../PhonePreview.jsx';
 import MenuDisplay from '../MenuDisplay.jsx';
+import FacturaDisplay from '../FacturaDisplay.jsx'; // Asegúrate de que esta línea esté presente
 
 // Los demás componentes se mantienen igual
 const Resumen = () => <div className="p-4"><h2>Resumen</h2><p>Contenido del resumen.</p></div>;
@@ -12,19 +13,21 @@ const Pedidos = () => <div className="p-4"><h2>Pedidos</h2><p>Lista de pedidos.<
 const Clientes = () => <div className="p-4"><h2>Clientes</h2><p>Gestión de clientes.</p></div>;
 const Configuracion = () => <div className="p-4"><h2>Configuración</h2><p>Configuración general.</p></div>;
 
-const PhoneContainer = ({ menuData }) => {
+// Componente para la vista previa del teléfono, ahora recibe 'onAddPlate'
+const PhoneContainer = ({ menuData, onAddPlate }) => {
     
     return (
         <div className="d-flex justify-content-center align-items-center flex-grow-1">
             <PhonePreview>
-                <MenuDisplay menu={menuData} />
+                {/* Y lo pasa a MenuDisplay */}
+                <MenuDisplay menu={menuData} onAddPlate={onAddPlate} />
             </PhonePreview>
         </div>
     );
 };
 
-// ⭐ Cambio clave: MainContent ahora acepta setMenuData como prop
-const MainContent = ({ activeView, menuData, setMenuData }) => {
+// ⭐ Cambio clave: MainContent ahora acepta todas las props necesarias
+const MainContent = ({ activeView, menuData, setMenuData, handleAddPlate, orderItems }) => {
   let content;
 
   switch (activeView) {
@@ -35,8 +38,8 @@ const MainContent = ({ activeView, menuData, setMenuData }) => {
         content = <CrearRestaurante />;
         break;
     case 'gestor_menus':
-      // ⭐ Y lo pasa al componente hijo AdminMenuEditor
-      content = <AdminMenuEditor menuData={menuData} setMenuData={setMenuData} />;
+      // ⭐ Pasa 'setMenuData' y 'handleAddPlate' al componente hijo AdminMenuEditor
+      content = <AdminMenuEditor menuData={menuData} setMenuData={setMenuData} onAddPlate={handleAddPlate} />;
       break;
     case 'platos':
         content = <Platos />;
@@ -50,9 +53,13 @@ const MainContent = ({ activeView, menuData, setMenuData }) => {
     case 'configuracion':
       content = <Configuracion />;
       break;
-    case 'phone_preview':
-        
-        content = <PhoneContainer menuData={menuData} />;
+    case 'visor_menu':
+        // ⭐ Pasa 'handleAddPlate' al PhoneContainer
+        content = <PhoneContainer menuData={menuData} onAddPlate={handleAddPlate} />;
+        break;
+    case 'facturas':
+        // ⭐ Nuevo caso para facturas, pasa 'orderItems'
+        content = <FacturaDisplay orderItems={orderItems} />;
         break;
     default:
       content = <Resumen />;

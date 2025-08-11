@@ -1,13 +1,10 @@
-// Archivo: src/components/MenuDisplay.jsx
 import React from 'react';
 import { Card, Row, Col, Button } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
-// ⭐ IMPORTANTE: Define la URL base de tu API aquí.
-// Esta es la dirección donde el back-end sirve las imágenes.
 const API_BASE_URL = 'http://localhost:8081';
 
-const MenuDisplay = ({ menu }) => {
+const MenuDisplay = ({ menu, onAddPlate }) => {
     
     if (!menu || !menu.plates || menu.plates.length === 0) {
         return (
@@ -26,8 +23,6 @@ const MenuDisplay = ({ menu }) => {
                         <Card className="h-100 shadow-sm rounded-lg border-0" style={{ backgroundColor: '#2D2D2D', color: '#E0E0E0' }}>
                             <Card.Img
                                 variant="top"
-                                // ⭐ CORRECCIÓN CLAVE: Concatena la URL base con la URL relativa.
-                                // Esto le dice al navegador la ruta completa de la imagen.
                                 src={plate.imageUrl ? `${API_BASE_URL}${plate.imageUrl}` : "https://placehold.co/400x300/343a40/ffffff?text=Imagen"}
                                 alt={plate.name}
                                 style={{
@@ -47,7 +42,13 @@ const MenuDisplay = ({ menu }) => {
                                     {plate.special && (
                                         <span className="badge bg-warning text-dark">Especial</span>
                                     )}
-                                    <Button variant="danger" size="sm" className="ms-auto" style={{ backgroundColor: '#dc3545', borderColor: '#dc3545' }}>
+                                    <Button 
+                                        variant="danger" 
+                                        size="sm" 
+                                        className="ms-auto" 
+                                        style={{ backgroundColor: '#dc3545', borderColor: '#dc3545' }}
+                                        onClick={() => onAddPlate(plate)}
+                                    >
                                         Add
                                     </Button>
                                 </div>

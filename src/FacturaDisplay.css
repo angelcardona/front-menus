@@ -1,0 +1,112 @@
+/*
+ * Archivo: FacturaDisplay.css
+ * Estilos para el componente de factura con tema oscuro.
+ */
+
+/* Contenedor principal y la tarjeta de la factura */
+.factura-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #1a1a1a; /* Fondo oscuro */
+    font-family: 'Inter', sans-serif;
+}
+
+.factura-card {
+    width: 100%;
+    max-width: 600px; /* Hacemos la tarjeta más ancha */
+    background-color: #2c2c2c; /* Color de la tarjeta un poco más claro que el fondo */
+    border-radius: 16px; /* Bordes más redondeados */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Sombra más pronunciada para tema oscuro */
+    padding: 40px; /* Aumentamos el padding para hacerlo más grande */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.factura-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6); /* Sombra más oscura en hover */
+}
+
+.no-items {
+    text-align: center;
+    padding: 80px 30px;
+    color: #999;
+    font-style: italic;
+    font-size: 20px;
+}
+
+/* Títulos y subtítulos */
+.factura-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.factura-subtitle {
+    font-size: 20px;
+    font-weight: 500;
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+/* Ítems de la lista */
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Aumentamos el espacio entre ítems */
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #3c3c3c;
+    border-radius: 10px;
+    border: 1px solid #4a4a4a;
+    transition: background-color 0.2s ease;
+}
+
+.item:hover {
+    background-color: #4a4a4a;
+}
+
+.item-name {
+    font-size: 18px;
+    color: #f0f0f0;
+    font-weight: 400;
+}
+
+.item-price {
+    font-size: 22px;
+    font-weight: 600;
+    color: #64ffda; /* Un color de acento vibrante */
+}
+
+/* Divisores */
+.factura-divider {
+    border: none;
+    height: 1px;
+    background-color: #555;
+    margin: 30px 0;
+}
+
+/* Sección del total */
+.factura-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 30px;
+}
+
+.total-price {
+    font-size: 38px; /* Hacemos el total muy grande */
+    font-weight: 800;
+    color: #64ffda; /* El mismo color de acento */
+}

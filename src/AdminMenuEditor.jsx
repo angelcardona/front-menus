@@ -1,11 +1,10 @@
-// Archivo: src/components/AdminMenuEditor.jsx
 import React, { useState } from 'react';
 import { Card, Button, Form, Alert, Spinner, FloatingLabel } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import MenuDisplay from './MenuDisplay.jsx';
 import PhonePreview from './PhonePreview.jsx';
 
-const AdminMenuEditor = ({ menuData, setMenuData }) => {
+const AdminMenuEditor = ({ menuData, setMenuData, onAddPlate }) => {
     const [newPlate, setNewPlate] = useState({ name: '', description: '', price: '' });
     const [imageFile, setImageFile] = useState(null);
     const [imagePreviewUrl, setImagePreviewUrl] = useState('');
@@ -117,7 +116,7 @@ const AdminMenuEditor = ({ menuData, setMenuData }) => {
             </div>
             <div className="d-flex justify-content-center align-items-center w-100 w-md-50">
                 <PhonePreview>
-                    <MenuDisplay menu={menuData} />
+                    <MenuDisplay menu={menuData} onAddPlate={onAddPlate} />
                 </PhonePreview>
             </div>
         </div>
